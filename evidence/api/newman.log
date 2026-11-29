@@ -1,0 +1,58 @@
+newman
+
+SQE | To-do item lifecycle
+
+→ 01 Create an open item
+  POST http://127.0.0.1:46883/items [200 OK, 324B, 42ms]
+  ✓  HTTP 200
+  ✓  ID assigned and initial fields correct
+
+→ 02 Read back the new item
+  GET http://127.0.0.1:46883/items [200 OK, 326B, 5ms]
+  ✓  HTTP 200
+  ✓  List contains the exact created item
+
+→ 03 Rename and complete it
+  PUT http://127.0.0.1:46883/items/e561190d-3fa6-439c-9ff1-1d6ebe23f5e4 [200 OK, 322B, 4ms]
+  ✓  HTTP 200
+  ✓  Updated item keeps its ID and has new values
+
+→ 04 Delete the item
+  DELETE http://127.0.0.1:46883/items/e561190d-3fa6-439c-9ff1-1d6ebe23f5e4 [200 OK, 229B, 4ms]
+  ✓  HTTP 200
+  ✓  Deletion acknowledged
+
+→ 05 Verify removal
+  GET http://127.0.0.1:46883/items [200 OK, 235B, 3ms]
+  ✓  HTTP 200
+  ✓  Deleted ID is absent
+
+→ 06 Reject malformed JSON
+  POST http://127.0.0.1:46883/items [400 Bad Request, 1.4kB, 4ms]
+  ✓  HTTP 400
+  ✓  Error response has a body
+
+→ 07 Verify rejected input left storage unchanged
+  GET http://127.0.0.1:46883/items [200 OK, 235B, 3ms]
+  ✓  HTTP 200
+  ✓  Same IDs before and after rejected POST
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │                7 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │                7 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               14 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 195ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 1.4kB (approx)                          │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 9ms [min: 3ms, max: 42ms, s.d.: 13ms] │
+└──────────────────────────────────────────────────────────────┘

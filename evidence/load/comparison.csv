@@ -1,0 +1,3 @@
+users,samples,mean_ms,requests_per_sec,errors,error_pct,max_active_users
+5,708,2.3,47.89,0,0.0,5
+20,2828,2.23,191.09,0,0.0,20

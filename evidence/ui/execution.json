@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TC01",
+    "actual": "\"Book lab\" displayed and stored open",
+    "status": "PASS"
+  },
+  {
+    "id": "TC02",
+    "actual": "Add Item disabled with empty field; 0 stored rows",
+    "status": "PASS"
+  },
+  {
+    "id": "TC03",
+    "actual": "\"A\" displayed and stored open",
+    "status": "PASS"
+  },
+  {
+    "id": "TC04",
+    "actual": "\"AB\" displayed and stored open",
+    "status": "PASS"
+  },
+  {
+    "id": "TC05",
+    "actual": "Checked row; completed=true in storage",
+    "status": "PASS"
+  },
+  {
+    "id": "TC06",
+    "actual": "Unchecked row; completed=false in storage",
+    "status": "PASS"
+  },
+  {
+    "id": "TC07",
+    "actual": "Open item removed; 0 stored rows",
+    "status": "PASS"
+  },
+  {
+    "id": "TC08",
+    "actual": "Completed item removed; 0 stored rows",
+    "status": "PASS"
+  },
+  {
+    "id": "TC09",
+    "actual": "Pack notes stayed checked after reload",
+    "status": "PASS"
+  },
+  {
+    "id": "TC10",
+    "actual": "Open, done, reopened, removed; still absent after reload",
+    "status": "PASS"
+  },
+  {
+    "id": "TC11",
+    "actual": "Three spaces accepted and saved; second row has no visible title",
+    "status": "FAIL"
+  },
+  {
+    "id": "TC12",
+    "actual": "\"Ali’s notes & café\" displayed and stored open",
+    "status": "PASS"
+  }
+]
