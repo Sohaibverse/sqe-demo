@@ -1,0 +1,8 @@
+node_modules/
+.runtime/
+.runtime-temp.*/
+offline/
+.data/
+reruns/
+*.db
+report/Testing-Report.pdf
