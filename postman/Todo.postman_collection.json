@@ -1,0 +1,266 @@
+{
+  "info": {
+    "name": "SQE | To-do item lifecycle",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run in order on a local copy. The run removes the item it creates."
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Create an open item",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/items",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Postman practice\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const item = pm.response.json();",
+              "pm.test(\"ID assigned and initial fields correct\", () => {",
+              "  pm.expect(item.id).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(item.name).to.equal(\"Postman practice\");",
+              "  pm.expect(item.completed).to.equal(false);",
+              "});",
+              "pm.collectionVariables.set(\"itemId\", item.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Read back the new item",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/items",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const rows = pm.response.json();",
+              "pm.test(\"List contains the exact created item\", () => {",
+              "  const id = pm.collectionVariables.get(\"itemId\");",
+              "  pm.expect(rows).to.deep.include({id, name:\"Postman practice\", completed:false});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Rename and complete it",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base}}/items/{{itemId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items",
+            "{{itemId}}"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Postman checked\", \"completed\": true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Updated item keeps its ID and has new values\", () => {",
+              "  pm.expect(pm.response.json()).to.deep.equal({id:pm.collectionVariables.get(\"itemId\"), name:\"Postman checked\", completed:true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Delete the item",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base}}/items/{{itemId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items",
+            "{{itemId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Deletion acknowledged\", () => pm.expect(pm.response.text()).to.equal(\"OK\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Verify removal",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/items",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const ids = pm.response.json().map(item => item.id);",
+              "pm.test(\"Deleted ID is absent\", () => pm.expect(ids).not.to.include(pm.collectionVariables.get(\"itemId\")));",
+              "pm.collectionVariables.set(\"idsBefore\", JSON.stringify(ids.slice().sort()));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Reject malformed JSON",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/items",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Error response has a body\", () => pm.expect(pm.response.text()).not.to.be.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Verify rejected input left storage unchanged",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/items",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "items"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const ids = pm.response.json().map(item => item.id).sort();",
+              "pm.test(\"Same IDs before and after rejected POST\", () => pm.expect(ids).to.deep.equal(JSON.parse(pm.collectionVariables.get(\"idsBefore\"))));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+TC01 PASS | "Book lab" displayed and stored open
+TC02 PASS | Add Item disabled with empty field; 0 stored rows
+TC03 PASS | "A" displayed and stored open
+TC04 PASS | "AB" displayed and stored open
+TC05 PASS | Checked row; completed=true in storage
+TC06 PASS | Unchecked row; completed=false in storage
+TC07 PASS | Open item removed; 0 stored rows
+TC08 PASS | Completed item removed; 0 stored rows
+TC09 PASS | Pack notes stayed checked after reload
+TC10 PASS | Open, done, reopened, removed; still absent after reload
+TC11 FAIL | Three spaces accepted and saved; second row has no visible title
+TC12 PASS | "Ali’s notes & café" displayed and stored open
+12 executed | 11 passed | 1 failed

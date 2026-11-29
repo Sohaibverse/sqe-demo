@@ -1,0 +1,3 @@
+Using sqlite database at /tmp/sqe-whitebox-IZe5uD/isolated.db
+W01 PASS | first close resolved with undefined
+W02 PASS | second close rejected with SQLITE_MISUSE
