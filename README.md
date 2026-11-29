@@ -64,3 +64,7 @@ Each command prints a new output directory under `reruns/`. The captured assignm
 Repository: https://github.com/Sohaibverse/sqe-demo · Feature branch: testing/todo-workflow. Each group member must make a real contribution from their own account. A useful second contribution is to reproduce TC11 on a second machine and add the OS/browser, observed behavior and your own screenshot or test note through a PR.
 
 Upstream source: https://github.com/docker/getting-started-app/tree/6b025fc53bc7b9bef435d6b09bcd1da5a871c9cc (MIT declared in upstream package.json). The supplied copy changes the server binding/port for isolated local test runs, uses a local font for offline presentation and allows the SQLite install script in npm. Feature logic and the function tested in the white-box section come from upstream.
+
+## Second-member verification
+
+Run `bash verify-title.sh` on your machine. It sends a title of three spaces to an isolated local API, restarts the server with the same SQLite file and checks the returned ID and title. The command prints the path of a generated `verification.md`. An initial run is in `evidence/follow-up/`. Zaim07 can upload the fresh note from his own run with one sentence about what he observed, then submit it in his own pull request.

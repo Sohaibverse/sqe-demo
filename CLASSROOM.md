@@ -31,7 +31,7 @@ Extract the classroom ZIP on your Ubuntu laptop. Open the folder containing star
 ## Complete the GitHub collaboration mark
 
 1. Sohaib: open the repository's Settings → Collaborators and give Zaim access using his GitHub username **Zaim07**, or have him fork the public repository.
-2. Zaim: reproduce TC11. Open the working branch **testing/todo-workflow**, choose **Add file → Create new file**, and name it **collaboration/second-machine.md**. Record your OS/browser, the exact input, the result, and whether you could reproduce the defect.
+2. Zaim: run `bash verify-title.sh` and reproduce TC11 in the browser. The command prints a path to a verification note containing the actual result from your machine. Open the working branch **testing/todo-workflow**, choose **Add file → Create new file**, and name it **collaboration/second-machine.md**. Copy the generated note and add your browser and one sentence describing what you saw.
 3. Zaim: choose **Create a new branch for this commit and start a pull request**. Target **testing/todo-workflow** as the base. From a fork, use **compare across forks** to select your branch. Commit from your own account.
 4. Sohaib: read the verification note, review and merge that contribution into the feature branch. Review PR #1 and merge it into main when the team is ready. The repository then shows both contributors and the PR history. Send the repository link with the submission.
 
